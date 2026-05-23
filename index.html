@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BOUDOIR — Fashion & Lifestyle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #faf7f2;
+      --cream: #f5ede0;
+      --red: #c8003a;
+      --coral: #ff4d6d;
+      --gold: #e8b86d;
+      --rose: #f7c5c5;
+      --charcoal: #1c1c1c;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--coral);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid var(--coral);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease;
+    }
+    body:hover .cursor { opacity: 1; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--coral); border-radius: 2px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      padding: 24px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      mix-blend-mode: normal;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.9) 0%, transparent 100%);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.3em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--coral); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      opacity: 0.7;
+      transition: opacity 0.3s, color 0.3s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--coral); }
+    .nav-cta {
+      background: var(--coral);
+      color: var(--white);
+      padding: 10px 28px;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--red); transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 64px 80px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.3s;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 7vw, 7.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.5s;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--coral);
+      display: block;
+    }
+    .hero-subtitle {
+      font-size: 1rem;
+      line-height: 1.7;
+      opacity: 0;
+      color: rgba(250,247,242,0.6);
+      max-width: 380px;
+      margin-bottom: 48px;
+      animation: fadeUp 0.8s ease forwards 0.7s;
+    }
+    .hero-btns {
+      display: flex; gap: 16px; align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.9s;
+    }
+    .btn-primary {
+      background: var(--coral);
+      color: var(--white);
+      padding: 16px 40px;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--red); transform: translateY(-2px); }
+    .btn-ghost {
+      color: var(--white);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 500;
+      opacity: 0.6;
+      transition: opacity 0.3s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-ghost::after {
+      content: '→';
+      transition: transform 0.3s;
+    }
+    .btn-ghost:hover { opacity: 1; }
+    .btn-ghost:hover::after { transform: translateX(4px); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-img-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(135deg, #c8003a22 0%, #ff4d6d44 50%, #e8b86d22 100%),
+        repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,77,109,0.03) 2px, rgba(255,77,109,0.03) 4px);
+      background-color: #1a0a0f;
+    }
+    .hero-circle {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--coral) 0%, var(--red) 60%, #6b001d 100%);
+      opacity: 0.15;
+      animation: pulse 4s ease-in-out infinite;
+    }
+    .hero-model {
+      position: absolute; inset: 0;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .hero-model-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(8rem, 18vw, 22rem);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,77,109,0.15);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      user-select: none;
+      animation: slideUp 1s ease forwards 0.2s;
+      opacity: 0;
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: 80px; right: 48px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      animation: spin 12s linear infinite;
+    }
+    .hero-badge span {
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--black);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    /* Marquee */
+    .marquee-wrap {
+      background: var(--coral);
+      padding: 14px 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-track span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.15em;
+      color: var(--white);
+      padding: 0 32px;
+    }
+    .marquee-track span.dot { color: var(--black); opacity: 0.4; padding: 0; }
+
+    /* COLLECTIONS */
+    .collections {
+      padding: 120px 48px;
+      background: var(--black);
+    }
+    .section-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 64px;
+    }
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--coral);
+    }
+    .view-all {
+      color: var(--white);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      opacity: 0.5;
+      transition: opacity 0.3s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .view-all:hover { opacity: 1; color: var(--coral); }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 12px;
+    }
+    .col-card {
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+    .col-card:first-child {
+      grid-row: 1 / 3;
+      min-height: 600px;
+    }
+    .col-card:not(:first-child) { min-height: 290px; }
+
+    .col-bg {
+      position: absolute; inset: 0;
+      transition: transform 0.6s ease;
+    }
+    .col-card:hover .col-bg { transform: scale(1.06); }
+
+    .col-card:nth-child(1) .col-bg { background: linear-gradient(160deg, #3d0016 0%, #c8003a 50%, #ff8fa3 100%); }
+    .col-card:nth-child(2) .col-bg { background: linear-gradient(160deg, #1a0a0f 0%, #6b001d 60%, #c8003a 100%); }
+    .col-card:nth-child(3) .col-bg { background: linear-gradient(160deg, #0d0505 0%, #3a1a00 60%, #e8b86d 100%); }
+    .col-card:nth-child(4) .col-bg { background: linear-gradient(160deg, #0a000a 0%, #2a0030 60%, #8b00b0 100%); }
+    .col-card:nth-child(5) .col-bg { background: linear-gradient(160deg, #001010 0%, #003030 60%, #00b09b 100%); }
+
+    .col-pattern {
+      position: absolute; inset: 0;
+      opacity: 0.07;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(255,255,255,0.3) 20px, rgba(255,255,255,0.3) 21px),
+        repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(255,255,255,0.3) 20px, rgba(255,255,255,0.3) 21px);
+    }
+    .col-content {
+      position: absolute; inset: 0;
+      padding: 32px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+    }
+    .col-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .col-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .col-card:first-child .col-name { font-size: clamp(2rem, 4vw, 3rem); }
+    .col-shop {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--coral);
+      text-decoration: none;
+      font-weight: 500;
+      display: flex; align-items: center; gap: 8px;
+      transition: gap 0.3s;
+    }
+    .col-shop:hover { gap: 14px; }
+
+    /* FEATURED */
+    .featured {
+      padding: 80px 48px 120px;
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+    .featured::before {
+      content: 'BOUDOIR';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20vw;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,77,109,0.06);
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: 0.1em;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 64px;
+    }
+    .product-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img {
+      aspect-ratio: 3/4;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .product-img-bg {
+      position: absolute; inset: 0;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img-bg { transform: scale(1.05); }
+    .product-card:nth-child(1) .product-img-bg { background: linear-gradient(135deg, #1a0a0f, #c8003a, #e8b86d); }
+    .product-card:nth-child(2) .product-img-bg { background: linear-gradient(135deg, #0a0014, #6600cc, #ff4d6d); }
+    .product-card:nth-child(3) .product-img-bg { background: linear-gradient(135deg, #0a1400, #3a8a00, #e8b86d); }
+    .product-card:nth-child(4) .product-img-bg { background: linear-gradient(135deg, #140008, #8b0050, #ff9eb5); }
+
+    .product-tag-overlay {
+      position: absolute;
+      top: 16px; left: 16px;
+      background: var(--coral);
+      padding: 4px 10px;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .product-wishlist {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 36px; height: 36px;
+      background: rgba(10,10,10,0.6);
+      backdrop-filter: blur(8px);
+      border: none;
+      border-radius: 50%;
+      color: var(--white);
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: none;
+      transition: background 0.3s;
+    }
+    .product-wishlist:hover { background: var(--coral); }
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .product-type {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(250,247,242,0.4);
+      margin-bottom: 10px;
+    }
+    .product-price {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--gold);
+    }
+    .product-price s {
+      color: rgba(250,247,242,0.3);
+      font-weight: 300;
+      margin-left: 6px;
+      font-size: 0.85rem;
+    }
+
+    /* BANNER */
+    .banner {
+      background: var(--red);
+      padding: 100px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .banner::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .banner::after {
+      content: '';
+      position: absolute;
+      bottom: -150px; left: 30%;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.1);
+    }
+    .banner-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(250,247,242,0.6);
+      margin-bottom: 20px;
+    }
+    .banner-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+    .banner-title em { font-style: italic; }
+    .banner-text {
+      font-size: 1rem;
+      line-height: 1.8;
+      opacity: 0.75;
+      max-width: 400px;
+    }
+    .banner-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-top: 6px;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      padding: 120px 48px;
+      background: var(--black);
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 64px;
+    }
+    .testi-card {
+      background: var(--charcoal);
+      padding: 36px;
+      border-left: 3px solid var(--coral);
+      position: relative;
+    }
+    .testi-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      color: var(--coral);
+      line-height: 1;
+      margin-bottom: 16px;
+      opacity: 0.4;
+    }
+    .testi-text {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      opacity: 0.75;
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+    .testi-name {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .testi-role {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-top: 4px;
+      opacity: 0.7;
+    }
+    .testi-stars {
+      color: var(--gold);
+      font-size: 0.8rem;
+      margin-bottom: 16px;
+    }
+
+    /* NEWSLETTER */
+    .newsletter {
+      background: var(--cream);
+      color: var(--black);
+      padding: 100px 48px;
+      text-align: center;
+    }
+    .newsletter .section-label { color: var(--red); }
+    .newsletter .section-title { color: var(--black); }
+    .newsletter .section-title em { color: var(--red); }
+    .newsletter-sub {
+      font-size: 1rem;
+      opacity: 0.6;
+      max-width: 420px;
+      margin: 16px auto 40px;
+      line-height: 1.7;
+    }
+    .newsletter-form {
+      display: flex;
+      max-width: 500px;
+      margin: 0 auto;
+      gap: 0;
+    }
+    .newsletter-form input {
+      flex: 1;
+      padding: 16px 24px;
+      border: 2px solid var(--black);
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      color: var(--black);
+    }
+    .newsletter-form input::placeholder { opacity: 0.4; }
+    .newsletter-form button {
+      background: var(--red);
+      color: var(--white);
+      padding: 16px 32px;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: none;
+      transition: background 0.3s;
+    }
+    .newsletter-form button:hover { background: var(--black); }
+
+    /* FOOTER */
+    footer {
+      background: #050505;
+      padding: 80px 48px 36px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 0.3em;
+      color: var(--white);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .footer-logo span { color: var(--coral); }
+    .footer-about {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      opacity: 0.4;
+      max-width: 280px;
+    }
+    .footer-socials {
+      display: flex; gap: 12px; margin-top: 24px;
+    }
+    .social-btn {
+      width: 36px; height: 36px;
+      background: var(--charcoal);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      color: var(--white);
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .social-btn:hover { background: var(--coral); }
+    .footer-col h4 {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+      color: rgba(250,247,242,0.4);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.3s, opacity 0.3s;
+    }
+    .footer-col ul li a:hover { color: var(--white); opacity: 1; }
+    .footer-bottom {
+      border-top: 1px solid rgba(250,247,242,0.06);
+      padding-top: 28px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-copy {
+      font-size: 0.75rem;
+      opacity: 0.3;
+      letter-spacing: 0.1em;
+    }
+    .footer-legal {
+      display: flex; gap: 24px;
+    }
+    .footer-legal a {
+      font-size: 0.7rem;
+      opacity: 0.3;
+      text-decoration: none;
+      color: var(--white);
+      transition: opacity 0.3s;
+    }
+    .footer-legal a:hover { opacity: 0.8; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(60px); }
+      to { opacity: 0.3; transform: translateY(0); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.12; }
+      50% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.2; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 120px 32px 80px; }
+      .collections-grid { grid-template-columns: 1fr 1fr; }
+      .col-card:first-child { grid-column: 1 / 3; grid-row: auto; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .banner { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 16px 20px; }
+      .collections, .featured, .testimonials { padding: 80px 20px; }
+      .banner { padding: 80px 20px; }
+      .newsletter { padding: 80px 20px; }
+      footer { padding: 60px 20px 24px; }
+      .collections-grid, .products-grid, .testi-grid { grid-template-columns: 1fr; }
+      .col-card:first-child { grid-column: auto; }
+      .banner-stats { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 40px; }
+      .newsletter-form { flex-direction: column; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">BOU<span>D</span>OIR</a>
+    <ul class="nav-links">
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#featured">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#featured" class="nav-cta">Shop Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-tag">✦ New Season Collection 2025</p>
+      <h1 class="hero-title">
+        Dress Your
+        <em>Desires.</em>
+      </h1>
+      <p class="hero-subtitle">
+        Fashion that whispers power and screams confidence. Boudoir is where intimacy meets boldness — clothes that tell your story.
+      </p>
+      <div class="hero-btns">
+        <a href="#collections" class="btn-primary">Explore Collections</a>
+        <a href="#featured" class="btn-ghost">View Lookbook</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-bg"></div>
+      <div class="hero-circle"></div>
+      <div class="hero-model">
+        <div class="hero-model-text">BOUDOIR</div>
+      </div>
+      <div class="hero-badge">
+        <span>SS<br/>2025<br/>★ NEW ★</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>NEW ARRIVALS</span><span class="dot">✦</span>
+      <span>BOUDOIR SS25</span><span class="dot">✦</span>
+      <span>FREE SHIPPING OVER ₹4999</span><span class="dot">✦</span>
+      <span>EXCLUSIVELY YOURS</span><span class="dot">✦</span>
+      <span>WEAR YOUR POWER</span><span class="dot">✦</span>
+      <span>NEW ARRIVALS</span><span class="dot">✦</span>
+      <span>BOUDOIR SS25</span><span class="dot">✦</span>
+      <span>FREE SHIPPING OVER ₹4999</span><span class="dot">✦</span>
+      <span>EXCLUSIVELY YOURS</span><span class="dot">✦</span>
+      <span>WEAR YOUR POWER</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- COLLECTIONS -->
+  <section class="collections" id="collections">
+    <div class="section-header">
+      <div>
+        <p class="section-label">✦ Curated For You</p>
+        <h2 class="section-title">Our<br/><em>Collections</em></h2>
+      </div>
+      <a href="#" class="view-all">View All →</a>
+    </div>
+    <div class="collections-grid">
+      <div class="col-card">
+        <div class="col-bg"></div>
+        <div class="col-pattern"></div>
+        <div class="col-content">
+          <p class="col-tag">✦ Featured Drop</p>
+          <h3 class="col-name">Scarlet<br/>Evenings</h3>
+          <a href="#" class="col-shop">Shop Collection →</a>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="col-bg"></div>
+        <div class="col-pattern"></div>
+        <div class="col-content">
+          <p class="col-tag">New Season</p>
+          <h3 class="col-name">Midnight Velvet</h3>
+          <a href="#" class="col-shop">Shop →</a>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="col-bg"></div>
+        <div class="col-pattern"></div>
+        <div class="col-content">
+          <p class="col-tag">Accessories</p>
+          <h3 class="col-name">Golden Hour</h3>
+          <a href="#" class="col-shop">Shop →</a>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="col-bg"></div>
+        <div class="col-pattern"></div>
+        <div class="col-content">
+          <p class="col-tag">Loungewear</p>
+          <h3 class="col-name">Violet Dusk</h3>
+          <a href="#" class="col-shop">Shop →</a>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="col-bg"></div>
+        <div class="col-pattern"></div>
+        <div class="col-content">
+          <p class="col-tag">Resort Wear</p>
+          <h3 class="col-name">Teal Reverie</h3>
+          <a href="#" class="col-shop">Shop →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="featured" id="featured">
+    <div class="section-header">
+      <div>
+        <p class="section-label">✦ Trending Now</p>
+        <h2 class="section-title">Best<br/><em>Sellers</em></h2>
+      </div>
+      <a href="#" class="view-all">View All →</a>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-img-bg"></div>
+          <div class="product-tag-overlay">New</div>
+          <button class="product-wishlist">♡</button>
+        </div>
+        <p class="product-type">Evening Wear</p>
+        <h3 class="product-name">Scarlet Satin Slip Dress</h3>
+        <p class="product-price">₹6,499 <s>₹9,999</s></p>
+      </div>
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-img-bg"></div>
+          <div class="product-tag-overlay">Hot</div>
+          <button class="product-wishlist">♡</button>
+        </div>
+        <p class="product-type">Party Wear</p>
+        <h3 class="product-name">Amethyst Wrap Gown</h3>
+        <p class="product-price">₹8,299 <s>₹12,000</s></p>
+      </div>
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-img-bg"></div>
+          <div class="product-tag-overlay">Sale</div>
+          <button class="product-wishlist">♡</button>
+        </div>
+        <p class="product-type">Casual Luxe</p>
+        <h3 class="product-name">Emerald Linen Co-Ord</h3>
+        <p class="product-price">₹4,199 <s>₹6,500</s></p>
+      </div>
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-img-bg"></div>
+          <div class="product-tag-overlay">New</div>
+          <button class="product-wishlist">♡</button>
+        </div>
+        <p class="product-type">Lingerie</p>
+        <h3 class="product-name">Rose Petal Silk Set</h3>
+        <p class="product-price">₹3,799 <s>₹5,499</s></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT BANNER -->
+  <section class="banner" id="about">
+    <div>
+      <p class="banner-label">✦ Our Story</p>
+      <h2 class="banner-title">Born From<br/><em>Boldness.</em></h2>
+      <p class="banner-text">
+        Boudoir was born from the belief that every woman deserves to feel extraordinary in her own skin. We create pieces that don't just dress you — they transform you. Every stitch is a statement. Every fabric tells a story.
+      </p>
+    </div>
+    <div class="banner-stats">
+      <div>
+        <p class="stat-num">12K+</p>
+        <p class="stat-label">Happy Customers</p>
+      </div>
+      <div>
+        <p class="stat-num">6</p>
+        <p class="stat-label">Collections</p>
+      </div>
+      <div>
+        <p class="stat-num">100%</p>
+        <p class="stat-label">Handcrafted</p>
+      </div>
+      <div>
+        <p class="stat-num">48hr</p>
+        <p class="stat-label">Fast Dispatch</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-header">
+      <div>
+        <p class="section-label">✦ Real Reviews</p>
+        <h2 class="section-title">What They<br/><em>Say</em></h2>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The Scarlet Slip Dress made me feel like I was walking a runway. Everyone at the party kept asking where it was from. Absolutely obsessed!</p>
+        <p class="testi-name">Priya Sharma</p>
+        <p class="testi-role">Delhi — Verified Buyer</p>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I've never felt this confident in any piece of clothing before. Boudoir is not just fashion, it's an experience. The quality is unmatched.</p>
+        <p class="testi-name">Ananya Kapoor</p>
+        <p class="testi-role">Mumbai — Verified Buyer</p>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Ordered the Rose Petal Silk Set and I'm speechless. The fabric feels like second skin. Fast delivery, beautiful packaging. 10/10!</p>
+        <p class="testi-name">Meera Iyer</p>
+        <p class="testi-role">Bangalore — Verified Buyer</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" id="contact">
+    <p class="section-label">✦ Stay In The Loop</p>
+    <h2 class="section-title">Join The <em>Boudoir</em> World</h2>
+    <p class="newsletter-sub">Early access to drops, exclusive styling tips, and offers only for our inner circle.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Your email address" />
+      <button type="button">Subscribe</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <span class="footer-logo">BOU<span>D</span>OIR</span>
+        <p class="footer-about">Fashion & lifestyle brand crafting bold, intimate pieces for the modern woman. Wear your power, own your story.</p>
+        <div class="footer-socials">
+          <a class="social-btn" href="#">in</a>
+          <a class="social-btn" href="#">ig</a>
+          <a class="social-btn" href="#">tw</a>
+          <a class="social-btn" href="#">yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Evening Wear</a></li>
+          <li><a href="#">Casual Luxe</a></li>
+          <li><a href="#">Lingerie</a></li>
+          <li><a href="#">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Lookbook</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 BOUDOIR. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '20px'; cursor.style.height = '20px';
+        ring.style.width = '56px'; ring.style.height = '56px';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '12px'; cursor.style.height = '12px';
+        ring.style.width = '36px'; ring.style.height = '36px';
+      });
+    });
+
+    // Wishlist toggle
+    document.querySelectorAll('.product-wishlist').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+        btn.style.background = btn.textContent === '♥' ? 'var(--coral)' : 'rgba(10,10,10,0.6)';
+      });
+    });
+
+    // Newsletter subscribe
+    document.querySelector('.newsletter-form button').addEventListener('click', () => {
+      const input = document.querySelector('.newsletter-form input');
+      if (input.value) {
+        input.value = '';
+        input.placeholder = '✓ You\'re on the list!';
+        setTimeout(() => input.placeholder = 'Your email address', 3000);
+      }
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.col-card, .product-card, .testi-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
